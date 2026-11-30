@@ -1,0 +1,26 @@
+-- 23. Juegos cuyo precio final es mayor que el inicial
+SELECT *
+FROM dbo.juegos
+WHERE PriceFinal > PriceInitial;
+
+-- 24. Juegos cuyo precio no está expresado en dólares
+SELECT *
+FROM dbo.juegos
+WHERE PriceCurrency <> 'USD';
+
+-- 25. Juegos con nota positiva, pero suspendidos
+SELECT *
+FROM dbo.juegos
+WHERE Metacritic > 0
+  AND Metacritic < 50;
+
+-- 26. Los 15 juegos con más DLC
+SELECT TOP (15) *
+FROM dbo.juegos
+ORDER BY DLCCount DESC;
+
+-- 27. Juegos disponibles únicamente en inglés
+SELECT *
+FROM dbo.juegos
+WHERE SupportedLanguages LIKE '%English%'
+  AND SupportedLanguages NOT LIKE '%,%';
