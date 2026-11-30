@@ -1,0 +1,36 @@
+-- 28. Nombre en minúsculas y web en mayúsculas de juegos de acción o casual
+SELECT LOWER(Nombre) AS Nombre,
+       UPPER(Website) AS Web
+FROM dbo.juegos
+WHERE Genre LIKE '%Action%'
+   OR Genre LIKE '%Casual%';
+
+-- 29. Juego indie con mayor nota
+SELECT TOP (1) *
+FROM dbo.juegos
+WHERE Genre LIKE '%Indie%'
+ORDER BY Metacritic DESC;
+
+-- 30. Juego indie con menor nota
+SELECT TOP (1) *
+FROM dbo.juegos
+WHERE Genre LIKE '%Indie%'
+  AND Metacritic IS NOT NULL
+ORDER BY Metacritic ASC;
+
+-- 31. Toda la información del juego con menor nota, siempre que sea mayor que 0
+SELECT *
+FROM dbo.juegos
+WHERE Metacritic = (
+    SELECT MIN(Metacritic)
+    FROM dbo.juegos
+    WHERE Metacritic > 0
+);
+
+-- 32. Juegos con nota superior a la media
+SELECT *
+FROM dbo.juegos
+WHERE Metacritic > (
+    SELECT AVG(Metacritic)
+    FROM dbo.juegos
+);
