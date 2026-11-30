@@ -1,0 +1,24 @@
+-- 33. Juego con mayor nota del año 2008
+SELECT TOP (1) *
+FROM dbo.juegos
+WHERE YEAR(TRY_CONVERT(DATE, ReleaseDate, 107)) = 2008
+ORDER BY Metacritic DESC;
+
+
+-- 34. Toda la información de los juegos que valgan más que la media
+SELECT *
+FROM dbo.juegos
+WHERE PriceFinal > (
+    SELECT AVG(PriceFinal)
+    FROM dbo.juegos
+);
+
+-- 35. Juegos de Linux con mayor número de logros
+SELECT *
+FROM dbo.juegos
+WHERE PlatformLinux = 'True'
+  AND AchievementCount = (
+      SELECT MAX(AchievementCount)
+      FROM dbo.juegos
+      WHERE PlatformLinux = 'True'
+  );
